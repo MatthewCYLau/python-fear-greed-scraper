@@ -18,6 +18,7 @@ resource "google_pubsub_subscription" "analysis_jobs" {
     push_endpoint = "${data.google_cloud_run_v2_service.api.uri}/api/subscription-push"
     oidc_token {
       service_account_email = google_service_account.pubsub_invoker.email
+      audience              = data.google_cloud_run_v2_service.api.uri
     }
     attributes = {
       x-goog-version = "v1"
