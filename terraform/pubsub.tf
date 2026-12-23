@@ -15,10 +15,10 @@ resource "google_pubsub_subscription" "analysis_jobs" {
   retain_acked_messages      = true
 
   push_config {
-    push_endpoint = "${data.google_cloud_run_v2_service.api.uri}/api/subscription-push"
+    push_endpoint = "${data.google_cloud_run_v2_service.api.url}/api/subscription-push"
     oidc_token {
       service_account_email = google_service_account.pubsub_invoker.email
-      audience              = data.google_cloud_run_v2_service.api.uri
+      audience              = data.google_cloud_run_v2_service.api.url
     }
     attributes = {
       x-goog-version = "v1"
